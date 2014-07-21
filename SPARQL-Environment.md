@@ -1,1 +1,0 @@
-IQE for SPARQL
