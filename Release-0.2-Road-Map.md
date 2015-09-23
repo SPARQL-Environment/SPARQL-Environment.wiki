@@ -128,3 +128,23 @@ There will be two types of configuration files.
 ----
 
 # Python Server
+
+----
+
+# Plugins
+
+----
+
+# Input Plugins
+
+----
+
+# Output Plugins
+
+----
+
+# Update Plugins
+
+----
+
+# Environment UI Updates
