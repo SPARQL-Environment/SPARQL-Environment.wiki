@@ -1,7 +1,7 @@
 # Features
 
-1. Configuration File Structure
-2. Python Server
+1. [Configuration File Structure](#configuration-file-structure)
+2. [Python Server](#python-server)
     1. Storage/REST API
     2. Plugin Resolution
     3. Query Handling
