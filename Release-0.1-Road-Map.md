@@ -16,3 +16,65 @@
     1. Comparative Results Analysis
 6. Update Plugins 
 7. Environment UI Updates
+
+----
+
+# Configuration File Structure
+
+There will be two types of configuration files.
+
+1. Datasets
+2. Views
+
+## Datasets
+
+*Datasets* will contain only the information needed to connect to a SPARQL Endpoint including a source, prefixes, and variables. To make datasets easy to manage by humans a name and description are also included.
+
+### Parameters
+
+**type** ```dataset``` For dataset configuration files this is always equal to dataset.
+
+**name** A unique string to identify the dataset when creating views. 
+
+**description** A human discernible description of the data contained in the SPARQL dataset.
+
+*Discussion: Possibly a URN specification would be a good idea for the name. However the URN would have to also be specific to the prefixes and source used. This does not seem as useful as these could*
+
+**source** A URL for a SPARQL endpoint where the data is located at. This must conform to the standard SPARQL endpoint specifications. *link needed to specifications*
+
+**prefixes** An associative array of prefixes that are commonly used when querying the dataset. These are accessible by plugins are always sent during queries. Format is ``` {"prefix_A":"prefix_a_long_form"} ```
+
+**variables** An array of common variables used when querying your dataset. For example if your dataset contains books a *?books* variable would be helpful. 
+
+*Discussion: Eventually more data about the variables should be added such as their default type (verb,subject, or object). We need a fuller understanding of what the text editor and other plugins can do with this information before dictating what information would be helpful to have in the configuration file.*
+
+### Example
+
+````
+
+{
+  "type":"dataset",
+  "name": "fu-folio",
+  "source": "http://folio.furman.edu/fuseki/folio/query",
+  "description": "Furman University Classics Dataset",
+  "prefixes": {
+    "cts:": "http://www.homermultitext.org/cts/rdf/",
+    "cite:": "http://www.homermultitext.org/cite/rdf/",
+    "hmt:": "http://www.homermultitext.org/hmt/rdf/",
+    "citedata:": "http://www.homermultitext.org/hmt/citedata/",
+    "dcterms:": "http://purl.org/dc/terms/",
+    "rdf:": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd:": "http://www.w3.org/2001/XMLSchema#",
+    "olo:": "http://purl.org/ontology/olo/core#"
+  },
+  "variables": {
+    "?folio": [
+
+    ],
+    "?image": [
+
+    ]
+  }
+}
+
+````
