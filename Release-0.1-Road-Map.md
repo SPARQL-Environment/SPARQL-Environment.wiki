@@ -78,3 +78,51 @@ There will be two types of configuration files.
 }
 
 ````
+
+## Views
+
+*Views* will contain information for setting up the workplace in the environment. A view contain one or more datasets that are queried from the input plugins. The view can contain one or more input panels each with their own set of plugins. The view also dictates which plugins appear in the output panel.
+
+### Parameters
+
+**type** ```dataset``` For dataset configuration files this is always equal to dataset.
+
+**name** A unique string to identify the view when displayed in lists. 
+
+**description** A human discernible description of the data contained in the SPARQL dataset.
+
+*Discussion: Possibly a URN specification would be a good idea for the name. However resolving it would require resolving the plugins and may not be extremely helpful. It would also restrict the human readability of the name when in a list. Possibly a separate viewURN parameter would work better.*
+
+### Example
+
+```
+
+{
+  "type":"view",
+  "name": "Basic",
+  "dataset": "fu-folio",
+  "plugins": [
+    "sparqplug-in-text",
+    "sparqplug-out-json",
+    "sparqplug-out-citekit",
+    "sparqplug-in-cts-browser",
+    "sparqplug-out-table"
+  ],
+  "citekitSRC": "svc-folio-cts",
+  "cts": {
+    "types": {
+      "Editions": "cts:Edition",
+      "Collections": "cite:CiteCollection",
+      "Works": "cts:Work",
+      "Text Groups": "cts:TextGroup",
+      "Translations": "cts:Translation",
+      "Image Collections": "cite:ImageArchive"
+    }
+  }
+}
+
+```
+
+----
+
+# Python Server
