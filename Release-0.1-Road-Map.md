@@ -101,13 +101,15 @@ There will be two types of configuration files.
   "type":"view",
   "name": "Basic",
   "dataset": "fu-folio",
-  "plugins": [
-    "sparqplug-in-text",
-    "sparqplug-out-json",
-    "sparqplug-out-citekit",
-    "sparqplug-in-cts-browser",
-    "sparqplug-out-table"
-  ],
+  "plugins": {
+    "input":[
+      ["sparqplug-in-text","sparqplug-in-cts-browser"],
+      ["sparqplug-in-text","sparqplug-in-cts-browser"]
+    ],
+    "output":["sparqplug-out-json","sparqplug-out-citekit","sparqplug-out-table"],
+    "detail":[],
+    "update":[]
+  },
   "citekitSRC": "svc-folio-cts",
   "cts": {
     "types": {
