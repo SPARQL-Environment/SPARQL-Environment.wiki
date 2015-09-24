@@ -137,7 +137,7 @@ The true power of the SPARQL Environment is contained in the virtual limitless p
 
 ## Plugin URN Specifications
 
-```urn:sparqplug:domain.type.name:version```
+``` urn:sparqplug:domain.type.name:version ```
 
 **domain** A high level classification for the plugin that is consistent across plugins for the same dataset types. The domain can be multiple levels deep separated by periods. *Example: ```cts``` for the Canonical Text Services plugins.*
 
@@ -149,9 +149,11 @@ The true power of the SPARQL Environment is contained in the virtual limitless p
 
 #### Examples
 
-```urn:sparqplug:sparqlenvironment.in.text:0.1``` 
+``` urn:sparqplug:sparqlenvironment.in.text:0.1 ``` URN for version 0.1 of the SPARQL Environments basic input text editor.
 
 ## Plugin URN Resolver
+
+The resolver can take a URN and returns URLs for the proper resources needed to use the plugins. The resources are a JSON config file, at least one javascript file, and can optionally contain one or more css files. There will be a default URN Resolver provided with the SPARQL Environment but others can be written.
 
 ----
 
