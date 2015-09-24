@@ -153,7 +153,22 @@ The true power of the SPARQL Environment is contained in the virtual limitless p
 
 ## Plugin URN Resolver
 
-The resolver can take a URN and returns URLs for the proper resources needed to use the plugins. The resources are a JSON config file, at least one javascript file, and can optionally contain one or more css files. There will be a default URN Resolver provided with the SPARQL Environment but others can be written.
+The resolver can take a URN and returns URLs for the proper resources needed to use the plugins. The resources are a JSON config file, at least one javascript file, and can optionally contain one or more css files. There will be a default URN Resolver provided with the SPARQL Environment but others can be written. Any resolver needs a repository of URNs mapped to the proper URLs.
+
+### Default URN Resolver Library
+
+The default URN resolver will be a standard javascript library relying on a ```library.json``` file to look up the file paths for the plugins. If someone wants to "install" a new plugin they will need to download it to the plugins folder and add the urn to the ```library.json``` file.
+
+The resolver library will be appended to the standard environment object. Within the environment the resolver can be accessed like below:
+
+```
+environment.loadPlugin = function (urn) {
+    var plugin = this.resolver.getPlugin(urn);
+}
+
+```
+
+The plugins object will contain all the contents of the JSON config file and all of the resources needed for the plugin will also be downloaded.
 
 ----
 
