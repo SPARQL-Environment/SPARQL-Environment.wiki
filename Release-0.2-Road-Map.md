@@ -81,7 +81,7 @@ There will be two types of configuration files.
 
 ## Views
 
-*Views* will contain information for setting up the workplace in the environment. A view contain one or more datasets that are queried from the input plugins. The view can contain one or more input panels each with their own set of plugins. The view also dictates which plugins appear in the output panel.
+*Views* will contain information for setting up the workplace in the environment. A view contain one or more datasets that are queried from the input plugins. The view can contain one or more input panels each with their own set of plugins and datasets. The view also dictates which plugins appear in the output panel.
 
 ### Parameters
 
@@ -100,11 +100,16 @@ There will be two types of configuration files.
 {
   "type":"view",
   "name": "Basic",
-  "dataset": "fu-folio",
+  "datasets": ["fu-folio"],
   "plugins": {
     "input":[
-      ["sparqplug-in-text","sparqplug-in-cts-browser"],
-      ["sparqplug-in-text","sparqplug-in-cts-browser"]
+      {
+        "plugins":["sparqplug-in-text","sparqplug-in-cts-browser"],
+        "datasets":["fu-folio"]
+      },{
+        "plugins":["sparqplug-in-text","sparqplug-in-cts-browser"],
+        "datasets":["fu-folio"]
+      }
     ],
     "output":["sparqplug-out-json","sparqplug-out-citekit","sparqplug-out-table"],
     "detail":[],
@@ -177,6 +182,21 @@ A server could also support a resolver library. The server would store the conte
 ----
 
 # Input Plugins
+
+## Multiple Input Panels
+
+In order to handle better analysis of data multiple results need to be queried. To create multiple results at the same time the environment can add multiple input panels. When an input panel creates a result set it gets sent to the output section. Each input panel operates separately and creates one or many result sets.
+
+## Multiple Dataset Handling
+
+Plugins can remain at the default settings and automatically send queries to all datasets in the view. The panels can alternatively only query specific datasets.
+
+```
+{
+   "plugins":["urn:sparqplug:sparqlenvironment.in.text:0.1"]
+   "datasets":["dataset-a","dataset-b"]
+}
+```
 
 ----
 
