@@ -133,6 +133,26 @@ There will be two types of configuration files.
 
 # Plugins
 
+The true power of the SPARQL Environment is contained in the virtual limitless possibilities with plugins. By using URNs to represent plugins they will be easier to share. Implementations of the environments will require resolvers to determine which resources to retrieve for the plugin.
+
+## Plugin URN Specifications
+
+```urn:sparqplug:domain.type.name:version```
+
+**domain** A high level classification for the plugin that is consistent across plugins for the same dataset types. The domain can be multiple levels deep separated by periods. *Example: ```cts``` for the Canonical Text Services plugins.*
+
+**type** The type of the plugin either *in* for input, *out* for output, or *up* for upload.
+
+**name** A shorthand lowercase name for the plugin. This can not contain periods. *Example: ```table``` for the included environment plugin.*
+
+**version** The version number for the plugin.
+
+#### Examples
+
+```urn:sparqplug:sparqlenvironment.in.text:0.1``` 
+
+## Plugin URN Resolver
+
 ----
 
 # Input Plugins
