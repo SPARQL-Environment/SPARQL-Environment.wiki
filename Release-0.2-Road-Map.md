@@ -6,8 +6,8 @@
     2. Plugin Resolution
     3. Query Handling
     4. Updating
-3. Plugins
-    1. Plugin URN Specifications
+3. [Plugins](#plugins)
+    1. [Plugin URN Specifications](#plugin-urn-specifications)
     2. Plugin URN Resolver
 4. Input Plugins
     1. Multiple Input Panels
