@@ -170,6 +170,10 @@ environment.loadPlugin = function (urn) {
 
 The plugins object will contain all the contents of the JSON config file and all of the resources needed for the plugin will also be downloaded.
 
+### Alternative URN Resolver Library
+
+A server could also support a resolver library. The server would store the contents of the library file in a database and the javascript library would query it and then load the resources.
+
 ----
 
 # Input Plugins
