@@ -138,7 +138,7 @@ There will be two types of configuration files.
 
 # Plugins
 
-The true power of the SPARQL Environment is contained in the virtual limitless possibilities with plugins. By using URNs to represent plugins they will be easier to share. Implementations of the environments will require resolvers to determine which resources to retrieve for the plugin.
+The true power of the SPARQL Environment is contained in the virtual limitless possibilities with plugins. By using URNs to represent plugins they will be easier to share. Implementations of the environments will require resolvers to determine which resources to retrieve for a given plugin.
 
 ## Plugin URN Specifications
 
@@ -185,13 +185,15 @@ A server could also support a resolver library. The server would store the conte
 
 ## Multiple Input Panels
 
-In order to handle better analysis of data multiple results need to be queried. To create multiple results at the same time the environment can add multiple input panels. When an input panel creates a result set it gets sent to the output section. Each input panel operates separately and creates one or many result sets.
+In order to better analysis data comparatively multiple results need to be queried. To create multiple results at the same time the environment can add multiple input panels. When an input panel creates a result set it gets sent to the output section. Each input panel operates separately and creates one or many result sets depending on the number of datasets it is querying.
 
 ![Example image of multiple input panels.](https://raw.githubusercontent.com/wcatron/SPARQL-Environment/master/release_0.2/example.tiff)
 
+*Example image of multiple input panels with their own plugins."
+
 ## Multiple Dataset Handling
 
-Plugins can remain at the default settings and automatically send queries to all datasets in the view. The panels can alternatively only query specific datasets.
+Plugins don't have to change to handle multiple datasets. Their goal is still to create a SPARQL Query. The panel will have a dropdown menu to select which datasets it is querying from defaulting to all.
 
 ```
 {
@@ -207,6 +209,8 @@ Plugins can remain at the default settings and automatically send queries to all
 Output plugins also need to be able to handle multiple results, however much like input plugins they show the cumulative results if needed.
 
 ## Comparative Results Analysis
+
+Once there are multiple results to deal with plugins can be built with specific comparison tools. The Output plugins must be designed specifically to handle multiple results. A good example would be a table that lists the results side by side and highlights additions and subtractions.
 
 ----
 
