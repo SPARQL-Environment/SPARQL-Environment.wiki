@@ -8,11 +8,11 @@
     4. Updating
 3. [Plugins](#plugins)
     1. [Plugin URN Specifications](#plugin-urn-specifications)
-    2. Plugin URN Resolver
-4. Input Plugins
+    2. [Plugin URN Resolver](#plugin-urn-resolver)
+4. [Input Plugins](#input-plugins)
     1. Multiple Input Panels
     2. Multiple Dataset Handling
-5. Output Plugins
+5. [Output Plugins](#output-plugins)
     1. Comparative Results Analysis
 6. Update Plugins 
 7. Environment UI Updates
