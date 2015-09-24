@@ -187,6 +187,8 @@ A server could also support a resolver library. The server would store the conte
 
 In order to handle better analysis of data multiple results need to be queried. To create multiple results at the same time the environment can add multiple input panels. When an input panel creates a result set it gets sent to the output section. Each input panel operates separately and creates one or many result sets.
 
+![Example image of multiple input panels.](https://raw.githubusercontent.com/wcatron/SPARQL-Environment/master/release_0.2/example.tiff)
+
 ## Multiple Dataset Handling
 
 Plugins can remain at the default settings and automatically send queries to all datasets in the view. The panels can alternatively only query specific datasets.
