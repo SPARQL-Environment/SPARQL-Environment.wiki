@@ -16,6 +16,7 @@
     1. Comparative Results Analysis
 6. Update Plugins 
 7. Environment UI Updates
+8. Documentation
 
 ----
 
@@ -221,3 +222,9 @@ Queries can be
 ----
 
 # Environment UI Updates
+
+----
+
+# Documentation
+
+In an attempt to make SPARQL Environment easier for others to contribute to we will make a considerable effort to document the Javascript code using [JSDoc](https://github.com/jsdoc3/jsdoc).
