@@ -204,6 +204,10 @@ Plugins can remain at the default settings and automatically send queries to all
 
 # Output Plugins
 
+Output plugins also need to be able to handle multiple results, however much like input plugins they show the cumulative results if needed.
+
+## Comparative Results Analysis
+
 ----
 
 # Update Plugins
