@@ -10,8 +10,8 @@
     1. [Plugin URN Specifications](#plugin-urn-specifications)
     2. [Plugin URN Resolver](#plugin-urn-resolver)
 4. [Input Plugins](#input-plugins)
-    1. Multiple Input Panels
-    2. Multiple Dataset Handling
+    1. [Multiple Input Panels](#multiple-input-panels)
+    2. [Multiple Dataset Handling](#multiple-dataset-handling)
 5. [Output Plugins](#output-plugins)
     1. Comparative Results Analysis
 6. Update Plugins 
